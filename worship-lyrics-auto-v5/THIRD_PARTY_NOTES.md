@@ -1,6 +1,6 @@
 # Third-party notes
 
-Worship Lyrics Auto 5.0은 설치 시 다음 오픈소스 구성요소를 사용합니다.
+Worship Lyrics Auto 5.3은 설치 시 다음 오픈소스 구성요소를 사용합니다.
 
 - Demucs — 보컬 분리
 - PyTorch — 모델 추론

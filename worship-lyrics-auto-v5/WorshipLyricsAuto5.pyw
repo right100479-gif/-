@@ -6,7 +6,7 @@ from tkinter import ttk, filedialog, messagebox
 from tkinterdnd2 import DND_FILES, TkinterDnD
 
 APP_NAME="찬양 자막 자동생성"
-APP_VERSION="5.0"
+APP_VERSION="5.3"
 LOCALAPPDATA=Path(os.environ.get("LOCALAPPDATA", str(Path.home()/"AppData"/"Local")))
 APP_DIR=LOCALAPPDATA/"WorshipLyricsAuto5"
 DATA_DIR=APP_DIR/"data"
@@ -627,7 +627,7 @@ class App(TkinterDnD.Tk):
         source=self.audio_var.get().strip(); lyrics=self.lyrics_var.get().strip(); out=self.out_var.get().strip() or (str(Path(source).parent) if source else "")
         if not source or not Path(source).exists(): messagebox.showwarning(APP_NAME,"음악/영상 파일을 선택해 주세요."); return
         if not lyrics or not Path(lyrics).exists(): messagebox.showwarning(APP_NAME,"가사 TXT 파일을 선택해 주세요."); return
-        self.out_var.set(out); self.go_btn.configure(state="disabled"); self.pb.start(10); self.logmsg("="*64); self.logmsg("5.0 MMS 자동 싱크를 시작합니다.")
+        self.out_var.set(out); self.go_btn.configure(state="disabled"); self.pb.start(10); self.logmsg("="*64); self.logmsg("5.3 MMS 자동 싱크를 시작합니다.")
         threading.Thread(target=self._work,args=(source,lyrics,out),daemon=True).start()
     def _work(self,source,lyrics,out_dir):
         try:
@@ -701,7 +701,7 @@ class App(TkinterDnD.Tk):
                         ti=p["tail_info"]
                         self.logmsg("가사 여운 보정: %d줄"%ti["adjusted"])
                         self.logmsg("마지막 가사: %.2f초 → %.2f초 (곡 끝 %.2f초)"%(ti["last_original"],ti["last_adjusted"],ti["duration"]))
-                    messagebox.showinfo(APP_NAME,"5.0 MMS 자동 싱크가 끝났습니다.\n\n곡마다 마커를 찍지 않습니다.\n먼저 앞/중간/뒤 3곳만 재생해서 싱크를 확인해 주세요.\n\n30p 프로젝트는 *_VEGAS_TimeFrames_30fps.txt를 사용하세요.")
+                    messagebox.showinfo(APP_NAME,"5.3 MMS 자동 싱크가 끝났습니다.\n\n곡마다 마커를 찍지 않습니다.\n먼저 앞/중간/뒤 3곳만 재생해서 싱크를 확인해 주세요.\n\n30p 프로젝트는 *_VEGAS_TimeFrames_30fps.txt를 사용하세요.")
                 elif kind=="error":
                     self.pb.stop(); self.go_btn.configure(state="normal"); self.logmsg("오류:"); self.logmsg(p); messagebox.showerror(APP_NAME,p.split("\n\n")[0])
         except queue.Empty: pass

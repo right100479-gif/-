@@ -196,7 +196,7 @@
             }
             
             const nextData = courseData[currentCourseIndex];
-            document.getElementById('day-indicator').innerText = `DAY 0${nextData.day} / 90`;
+            document.getElementById('day-indicator').innerText = `DAY ${String(nextData.day).padStart(2, '0')} / 90`;
             document.getElementById('scripture-ref').innerText = nextData.ref;
             
             targetTextEl.innerText = nextData.text;
